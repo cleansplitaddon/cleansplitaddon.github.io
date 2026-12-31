@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Clean Split</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Clean Split turns one long Google Sheets list into a tab for each branch, supplier or class, and checks every cell it copies.">
+<link rel="icon" href="icon.svg">
+<style>
+:root{color-scheme:light;--teal:#0b6b5d;--deep:#07483f;--ink:#14211f;--y:#f2b632;--r:#e8618c;--b:#7a4fc4}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+.in{max-width:1120px;margin:auto;padding:0 20px}section{padding:64px 0}
+h1{font-size:clamp(36px,6vw,54px);line-height:1.05;margin:0 0 18px;letter-spacing:-.02em}h2{font-size:clamp(27px,4vw,36px);line-height:1.12;margin:0 0 20px;letter-spacing:-.01em}h3{font-size:20px;margin:0 0 6px}p{margin:0 0 14px;max-width:62ch}
+a{color:inherit}:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--teal);color:#fff}.nav{display:flex;align-items:center;gap:12px;padding:18px 0;flex-wrap:wrap}.nav b{font-size:20px;margin-right:auto}.nav a{padding:10px 6px}.mark{width:40px;height:40px;background:#fff;border-radius:9px;padding:5px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center;padding:36px 0 72px}.hero p{font-size:19px}.soon{display:inline-block;background:var(--y);color:#241a00;font-weight:700;padding:12px 18px;border-radius:9px;margin-top:6px}
+.pic{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);align-items:center;color:var(--ink);font-size:14px}.sheet{background:#fff;border-radius:9px;overflow:hidden}.sheet div{display:flex;justify-content:space-between;gap:6px;padding:6px 11px;border-top:1px solid #dde5e3}.sheet .h{font-weight:700;border:0;background:#eef3f2}.sheet i{font-style:normal;font-weight:700;border-radius:4px;padding:0 6px}
+.y i{background:var(--y)}.r i{background:#b8325f;color:#fff}.b i{background:var(--b);color:#fff}.out{display:grid;gap:12px}.out .h{color:#fff}.out .hy{background:var(--y);color:#241a00}.out .hr{background:#b8325f}.out .hb{background:#6a40b3}.arrow{text-align:center;color:#fff;font-size:24px}.cap{grid-column:1/-1;color:#d9ebe7;margin:10px 0 0;font-size:14px}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr);gap:32px;padding-bottom:48px}}
+</style>
+<header class="top"><div class="in">
+<nav class="nav"><img class="mark" src="icon.svg" alt=""><b>Clean Split</b><a href="#how">How it works</a><a href="#price">Price</a><a href="privacy.html">Privacy</a></nav>
+<div class="hero"><div><h1>One long list in. A tab for each group out.</h1>
+<p>Clean Split is an add-on for Google Sheets™. Pick a column, such as Branch, Supplier or Class, and it makes one tab for each value in it.</p>
+<p>It compares every cell it copies with your list, and your list itself is never changed.</p><span class="soon">Coming soon to Google Workspace Marketplace™</span></div>
+<div class="pic" role="img" aria-label="A list of six orders from three branches becomes three tabs, one for each branch">
+<div class="sheet"><div class="h"><span>Order</span><span>Branch</span></div><div class="y"><span>#1041</span><i>North</i></div><div class="r"><span>#1042</span><i>East</i></div><div class="b"><span>#1043</span><i>West</i></div><div class="r"><span>#1044</span><i>East</i></div><div class="y"><span>#1045</span><i>North</i></div><div class="b"><span>#1046</span><i>West</i></div></div>
+<div class="arrow">→</div>
+<div class="out"><div class="sheet"><div class="h hy">North</div><div>#1041</div><div>#1045</div></div><div class="sheet"><div class="h hr">East</div><div>#1042</div><div>#1044</div></div><div class="sheet"><div class="h hb">West</div><div>#1043</div><div>#1046</div></div></div>
+<p class="cap">Example with made-up orders</p></div></div>
+</div></header>
+<style>
+.how{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:56px;align-items:center}.how ol{margin:0;padding:0;list-style:none;display:grid;gap:26px}.how li{padding-left:58px;position:relative}.how li>b{position:absolute;left:0;top:0;width:40px;height:40px;border-radius:9px;display:grid;place-items:center;font-size:20px;color:#fff}.how img{width:100%;border:1px solid #c4d0cd;border-radius:10px;display:block}.how small{display:block;margin-top:8px;color:#4c5b58;font-size:14px}
+@media(max-width:820px){.how{grid-template-columns:minmax(0,1fr)}.how figure{max-width:320px}}
+</style>
+<section id="how"><div class="in how"><div><h2>Three steps, with a preview before anything is made</h2><ol>
+<li><b style="background:var(--y);color:#241a00">1</b><h3>Pick a column</h3><p>Open your list, open Clean Split from the Extensions menu and choose what to split by.</p></li>
+<li><b style="background:#b8325f">2</b><h3>Check the preview</h3><p>See every tab and how many rows it will hold. Untick any you do not need.</p></li>
+<li><b style="background:var(--b)">3</b><h3>Split, then refresh later</h3><p>When your list changes, run it again to update the same tabs. It warns you before it replaces anything.</p></li></ol></div>
+<figure style="margin:0"><img src="panel.png" alt="The Clean Split panel listing five branch tabs and the number of rows in each"><small>The Clean Split panel, with a made-up order list</small></figure></div></section>
+<style>
+.care{background:var(--deep);color:#fff}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:30px 48px;max-width:900px}.grid p{margin:0;color:#dcebe8}
+</style>
+<section class="care"><div class="in"><h2>Careful with your data</h2><div class="grid">
+<div><h3>Every cell is compared</h3><p>Each new tab is checked against your list as it was when the split started. If something does not match, Clean Split stops and tells you.</p></div>
+<div><h3>Only the open spreadsheet</h3><p>It asks for access to the spreadsheet you are using, so it can read your list and make the tabs. It cannot see the other files in your Drive.</p></div>
+<div><h3>Your list stays put</h3><p>Clean Split reads your list and never edits it. It only replaces tabs that it made itself.</p></div>
+<div><h3>Your rows are not sent to us</h3><p>The work happens inside Google’s own systems. Read the <a href="privacy.html">privacy policy</a> for the details.</p></div></div></div></section>
+<style>
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px}.plan{padding:28px;border-radius:14px;background:#eaf1f0}.plan.full{background:var(--y);color:#241a00}.plan strong{display:block;font-size:40px;line-height:1.1;margin:4px 0 12px}
+.limits{margin:0;padding-left:20px;max-width:70ch}.limits li{margin-bottom:10px}
+footer{background:var(--ink);color:#dfe8e6;padding:32px 0;font-size:15px}footer p{max-width:none;margin:0 0 6px}
+</style>
+<section id="price"><div class="in"><h2>Free for small lists, one payment for big ones</h2><div class="plans">
+<div class="plan"><h3>Free</h3><strong>US$0</strong><p>Keep up to 5 tabs from each list. Refresh them as often as you like.</p></div>
+<div class="plan full"><h3>Full version</h3><strong>US$12, once</strong><p>Up to 200 tabs in each split. No subscription. You get a licence key by paying through Gumroad, and a full refund if you ask within 14 days.</p></div></div></div></section>
+<section style="padding-top:0"><div class="in"><h2>Good to know before you start</h2><ul class="limits">
+<li>Formulas arrive as their results. A total stays correct on the day, but the new tab does not recalculate.</li>
+<li>Tabs do not update by themselves. Run Clean Split again after your list changes.</li>
+<li>If you type in a tab that Clean Split made, a refresh replaces what you typed. It warns you first.</li>
+<li>Turn off any filter that hides rows before you split. Clean Split stops if rows are hidden that way.</li></ul></div></section>
+<footer><div class="in"><p>Questions? Email <a href="mailto:cleansplit.addon@gmail.com">cleansplit.addon@gmail.com</a></p><p><a href="privacy.html">Privacy policy</a></p><p>Google Sheets and Google Workspace Marketplace are trademarks of Google LLC. Clean Split is not made or endorsed by Google.</p></div></footer>
+</body></html>
